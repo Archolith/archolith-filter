@@ -6,7 +6,7 @@
 - **Indent**: 4 spaces, no tabs
 - **Max line length**: 120 characters (enforced by ruff)
 - **Type hints**: Fully typed public API. All dataclasses use frozen=True by default. Use `X | Y` unions, not `Optional[X]`. Use builtin generics (`list`, `dict`), not `typing.List`.
-- **String formatting**: Use f-strings for display/user-facing text. Use `%s`-style for logger calls (not applicable here — no logging, all print/stderr).
+- **String formatting**: Use f-strings for display/user-facing text. Use `%s`-style for logger calls, through a module-level `_log = logging.getLogger(__name__)`. No `print()` in library code.
 - **Imports**: stdlib → third-party → local. No unused imports.
 
 ## Naming

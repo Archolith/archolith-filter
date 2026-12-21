@@ -68,7 +68,7 @@ Tool output text
 
 ### Layer 1 — filters/
 
-13 category-specific filter modules, each exposing a filter function and an options dataclass:
+14 filter modules, each exposing a filter function and an options dataclass:
 
 | Module | Category | Strategy |
 |--------|----------|----------|
