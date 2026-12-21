@@ -1,6 +1,6 @@
 # archolith-filter — Agent Docs
 
-Read everything in this directory before starting work.
+Start here, then read only the files below that the task needs; do not preload the whole directory.
 
 ## Files
 

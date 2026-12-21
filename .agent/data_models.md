@@ -104,7 +104,7 @@ class FilterMeta:
     timed_out: bool = False
 ```
 
-## Layer 2 — Shrink Models (`shrink.py`)
+## Layer 2 — Shrink Models (`shrink/models.py`)
 
 ### ChatMessage
 
@@ -165,6 +165,35 @@ class ShrinkTokensResult:
 - With `tiktoken` available, the shared helper counts `cl100k_base` tokens. Without `tiktoken`, `estimate_tokens_fallback(text)` uses the shared shape-aware heuristic: prose keeps the historical ~4 chars/token estimate and code/config-like text uses ~3.2 chars/token.
 - `token_counts_are_estimated()` reports whether the fallback path is active.
 - `estimate_conversation_tokens(messages)` counts content, tool-call JSON, and a 15-token per-message framing estimate.
+
+## Layer 3 — Agent-Solo Models (`agent_solo.py`)
+
+### AgentSoloStats
+
+```python
+@dataclass
+class AgentSoloStats:
+    strategies_applied: list[str] = field(default_factory=list)
+    chars_saved_shrink: int = 0
+    chars_saved_dedup: int = 0
+    chars_saved_filter: int = 0
+    chars_saved_compact: int = 0
+    total_chars_saved: int = 0
+    skipped_reason: str | None = None
+
+    def to_dict(self) -> dict[str, Any]: ...
+```
+
+### AgentSoloResult
+
+```python
+@dataclass
+class AgentSoloResult:
+    messages: list[dict[str, Any]]
+    stats: AgentSoloStats
+```
+
+Returned by `compress_agent_solo_turn()`.
 
 ## Raw Output Store (`raw_store.py`)
 

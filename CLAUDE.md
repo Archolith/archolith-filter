@@ -1,3 +1,3 @@
 # archolith-filter
 
-Read everything in [`.agent/`](.agent/) before starting work — it contains project context, reference docs, workflows, conventions, and maintenance rules.
+Start with [`.agent/README.md`](.agent/README.md) and read only the files it routes you to for the task; do not read the whole `.agent/` tree by default.

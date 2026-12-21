@@ -2,7 +2,7 @@
 
 ## Project Instructions For Coding Agents
 
-1. Before making changes, read the guidance files in `.agent/`.
+1. Before making changes, read `.agent/README.md` and the files it routes you to for the task; do not preload the whole `.agent/` tree.
 2. Start with `.agent/README.md` for project workflow and conventions.
 3. Use `.agent/data_models.md` for entity and schema expectations.
 4. Use `.agent/architecture.md` for system design and external API context.
@@ -23,10 +23,10 @@ pip install -e ".[dev]"
 pytest
 
 # Run single test file
-pytest tests/test_filter_output.py
+pytest tests/test_filters.py
 
 # Run single test
-pytest tests/test_filter_output.py::test_git_diff
+pytest tests/test_extractors/test_bash_extractor.py::test_classify_routes_git_diff
 
 # Lint
 ruff check .
